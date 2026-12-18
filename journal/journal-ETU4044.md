@@ -27,7 +27,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7 | 18/12 14h 45 | 2| creation de la fonction pour calculer les prix par nuit | 0d1f07d | | |
 | 8 | 18/12 15h00 | 2| creation de la fonction pour calculer les prix par sejour| f41824f | | |
 | 9| 18/12 15h00 | 2| creation de la fonction pour calculer le sejour minimal| e207d19 | | |
-| 9| 18/12 15h00 | 2| integration et validation| 1bc46e2 | | |
+| 10| 18/12 15h00 | 2| integration et validation| 1bc46e2 | | |
+| 11| 18/12 16h21 | 3| fonction pour calculer le jour d'annulation| 4593bb4 | | |
+| 12| 18/12 16h25 | 3| fonction pour calculer le pourcentage de frais d'annulation| 8434f1a | | |
+| 13| 18/12 16h27 | 3| fonction pour calculer le montant de l'annulationq| 948cbc5 | | |
+| 14| 18/12 16h31 | 3| fonction pour calculer le montant de l'annulationon| da27153 | | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
