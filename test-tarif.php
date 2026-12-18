@@ -1,30 +1,26 @@
 <?php
 
-require_once __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
-use Bungalows\services\SejourService;
+use Bungalows\services\AnnulationService;
 
 $tests = [
-    ['2027-12-24', '2027-12-27'],
-    ['2027-07-14', '2027-07-16'],
-    ['2027-12-20', '2027-12-23'],
+    ['2026-12-27', '2027-01-10', 14],
+    ['2027-01-03', '2027-01-10', 7],
+    ['2027-01-05', '2027-01-10', 5],
+    ['2027-01-10', '2027-01-10', 0],
+    ['2027-01-11', '2027-01-10', -1],
 ];
 
-foreach ($tests as [$arrivee, $depart]) {
+foreach ($tests as [$annulation, $arrivee, $attendu]) {
 
-    $resultat = SejourService::verifierMinimum(
-        $arrivee,
-        $depart
+    $resultat = AnnulationService::joursAvantArrivee(
+        $annulation,
+        $arrivee
     );
 
-    echo "Séjour : $arrivee → $depart\n";
-    echo "Nuits : " . $resultat['nombre_nuits'] . "\n";
-    echo "Minimum : " . $resultat['minimum_nuits'] . "\n";
-    echo "Valide : " . ($resultat['valide'] ? 'Oui' : 'Non') . "\n";
+    echo "$annulation → $arrivee : ";
+    echo "$resultat jours";
 
-    if ($resultat['erreur'] !== null) {
-        echo $resultat['erreur'] . "\n";
-    }
-
-    echo "----------------------\n";
+    echo $resultat === $attendu ? " : OK\n" : " : ERREUR\n";
 }
