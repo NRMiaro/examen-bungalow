@@ -1,39 +1,57 @@
 <?php
- namespace Bungalows\Services;
 
- use Bungalows\Dates;
+namespace Bungalows\Services;
 
- class DateService{
-    public static function checkDate(string $arriver, string $dateJour, string $depart):bool{
-       $date_arriver = Dates::lire($arriver);
-       $date_depart = Dates::lire($depart);
-       $date_du_jour = Dates::lire($dateJour);
-               if (
+use Bungalows\Dates;
+
+class DateService
+{
+    public static function checkDate(
+        string $arriver,
+        string $dateJour,
+        string $depart
+    ): array {
+
+        $erreurs = [];
+
+        $date_arriver = Dates::lire($arriver);
+        $date_depart = Dates::lire($depart);
+        $date_du_jour = Dates::lire($dateJour);
+
+        if (
             $date_arriver === null ||
             $date_depart === null ||
             $date_du_jour === null
         ) {
-            echo "Une ou plusieurs dates sont invalides.";
-            return false;
+            $erreurs[] = "Une ou plusieurs dates sont invalides.";
+            return $erreurs;
         }
-       if ($date_arriver < $date_du_jour) {
-            echo 'La date d arriver doit etre today ou dans le futur';
-            return false;
-       }
-       if ($date_depart <= $date_arriver) {
-            echo 'la date de depart doit etre strictement apres la date d arriver';
-            return false;
-       }
-       return true;
+
+        if ($date_arriver < $date_du_jour) {
+            $erreurs[] = "La date d'arrivée doit être aujourd'hui ou dans le futur.";
+        }
+
+        if ($date_depart <= $date_arriver) {
+            $erreurs[] = "La date de départ doit être strictement après la date d'arrivée.";
+        }
+
+        return $erreurs;
     }
-    public static function checkSejour(string $arriver,string $depart,int $adulte):bool{
-        $nombre_sejour = (int) Dates::ecartJours($depart,$arriver);
+
+    public static function checkSejour(
+        string $arriver,
+        string $depart,
+        int $adulte
+    ): array {
+
+        $erreurs = [];
+
+        $nombre_sejour = Dates::ecartJours($arriver, $depart);
 
         if ($nombre_sejour >= 30 && $adulte == 0) {
-            echo 'Un sejour plus de 30 jours necessite au moins un adulte';
-            return false;
+            $erreurs[] = "Un séjour de 30 jours ou plus nécessite au moins un adulte.";
         }
-        return true;
+
+        return $erreurs;
     }
- }
-?>
+}

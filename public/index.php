@@ -60,38 +60,82 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
-Flight::route('POST /devis', function(){
+Flight::route('POST /devis', function () {
 
     $data = demande();
+    $erreurs = [];
 
-    DateService::checkDate($data['arrivee'],$data['jour'],$data['depart']);
-    CapaciteService::checkCapacite($data['enfants'],$data['adultes'],$data['id_bungalow']);
-    DateService::checkSejour($data['arrivee'],$data['depart'],$data['adultes']);
-  
-    $arrivee = Dates::lire($data['arrivee']);
-    $depart = Dates::lire($data['depart']);
+    $erreurs = array_merge(
+        $erreurs,
+        DateService::checkDate(
+            $data['arrivee'],
+            $data['jour'],
+            $data['depart']
+        )
+    );
 
-    if ($arrivee === null || $depart === null) {
-        // Dates invalides
+    $erreurs = array_merge(
+        $erreurs,
+        CapaciteService::checkCapacite(
+            $data['enfants'],
+            $data['adultes'],
+            $data['id_bungalow']
+        )
+    );
+
+    if (empty($erreurs)) {
+        $erreurs = array_merge(
+            $erreurs,
+            DateService::checkSejour(
+                $data['arrivee'],
+                $data['depart'],
+                $data['adultes']
+            )
+        );
+    }
+
+    if (!empty($erreurs)) {
+        page([
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs
+            ]
+        ]);
         return;
     }
+
+    $arrivee = Dates::lire($data['arrivee']);
+    $depart = Dates::lire($data['depart']);
 
     $nombreConflits = DisponibiliteService::reservationsChevaucheesPourDelai(
         $data['id_bungalow'],
         $arrivee->format('Y-m-d'),
         $depart->format('Y-m-d')
     );
-    if ($nombreConflits !== 0){
+
+    if ($nombreConflits !== 0) {
+        $erreurs[] = 'Le bungalow est indisponible pour la durée demandée.';
+    }
+
+    if (!empty($erreurs)) {
         page([
-            'message' => [
-                'type' => 'erreur',
-                'texte' => 'Le bungalow est indisponible pour la duree demandee'
+            'saisie' => $data,
+            'resultat' => [
+                'erreurs' => $erreurs
             ]
         ]);
+        return;
     }
-  
-});
 
+    page([
+        'saisie' => $data,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Toutes les vérifications sont réussies !'
+        ]
+    ]);
+
+});
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
