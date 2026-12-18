@@ -13,7 +13,7 @@ class DisponibiliteService
         string $depart
     ) {
         $db = Base::ouvrir();
-        $sql = "gi
+        $sql = "
             SELECT COUNT(*)
             FROM reservation
             WHERE id_bungalow = :id_bungalow
@@ -30,6 +30,6 @@ class DisponibiliteService
             ':depart' => $depart
         ]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        return (int) $stmt->fetchColumn();
     }
 }

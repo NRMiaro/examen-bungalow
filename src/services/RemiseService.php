@@ -165,4 +165,63 @@ class RemiseService
             'net' => $net
         ];
     }
+
+    public static function calculerTaxe(
+        int $adultes,
+        int $nombreNuits
+    ): int {
+
+        if ($adultes < 1 || $nombreNuits < 1) {
+            throw new \InvalidArgumentException(
+                "Le nombre d'adultes et de nuits doit être positif."
+            );
+        }
+
+        $nuitsTaxables = min($nombreNuits, 7);
+
+        return $adultes * 2000 * $nuitsTaxables;
+    }
+
+    public static function calculerAcompte(
+        int $net,
+        string $dateArrivee,
+        string $dateJour
+    ): int {
+
+        if ($net < 0) {
+            throw new \InvalidArgumentException(
+                "Le montant net ne peut pas être négatif."
+            );
+        }
+
+        $arrivee = Dates::lire($dateArrivee);
+        $jour = Dates::lire($dateJour);
+
+        if ($arrivee === null || $jour === null) {
+            throw new \InvalidArgumentException(
+                "Une date fournie est invalide."
+            );
+        }
+
+        // Calcul du nombre de jours entre aujourd'hui et l'arrivée.
+        $delai = $jour->diff($arrivee)->days;
+
+        // Si l'arrivée est passée, on refuse le calcul.
+        if ($arrivee < $jour) {
+            throw new \InvalidArgumentException(
+                "La date d'arrivée ne peut pas être passée."
+            );
+        }
+
+        // Moins de 7 jours : paiement intégral du net.
+        if ($delai < 7) {
+            return $net;
+        }
+
+        // 30 % du net, arrondi au millier supérieur.
+        $acompte = intdiv($net * 3 + 9999, 10000) * 1000;
+
+        // L'acompte ne peut jamais dépasser le montant net.
+        return min($acompte, $net);
+    }
 }

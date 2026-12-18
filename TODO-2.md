@@ -216,12 +216,12 @@ net = sous_total - remise
 
 ## B5 — Calculer la taxe de séjour (R11)
 
-- [ ] Récupérer le nombre d'adultes.
-- [ ] Déterminer le nombre de nuits taxables.
-- [ ] Limiter ce nombre à 7 nuits maximum.
-- [ ] Calculer 2 000 Ar par adulte et par nuit.
-- [ ] Ne pas compter les enfants.
-- [ ] Ne pas appliquer de remise sur la taxe.
+- [x] Récupérer le nombre d'adultes.
+- [x] Déterminer le nombre de nuits taxables.
+- [x] Limiter ce nombre à 7 nuits maximum.
+- [x] Calculer 2 000 Ar par adulte et par nuit.
+- [x] Ne pas compter les enfants.
+- [x] Ne pas appliquer de remise sur la taxe.
 
 Formule :
 
@@ -231,7 +231,7 @@ taxe = adultes × min(nombre_de_nuits, 7) × 2000
 
 ## B6 — Calculer le total (R11)
 
-- [ ] Additionner le net et la taxe.
+- [x] Additionner le net et la taxe.
 
 Formule :
 
@@ -243,11 +243,11 @@ Attention : la taxe est payée sur place. Elle ne doit pas être intégrée au c
 
 ## B7 — Calculer l'acompte (R12)
 
-- [ ] Calculer le nombre de jours entre la date du jour et l'arrivée.
-- [ ] Si l'arrivée est dans moins de 7 jours, exiger le net entier.
-- [ ] Sinon, calculer 30 % du net.
-- [ ] Arrondir au millier d'ariary supérieur.
-- [ ] Ne jamais dépasser le net.
+- [x] Calculer le nombre de jours entre la date du jour et l'arrivée.
+- [x] Si l'arrivée est dans moins de 7 jours, exiger le net entier.
+- [x] Sinon, calculer 30 % du net.
+- [x] Arrondir au millier d'ariary supérieur.
+- [x] Ne jamais dépasser le net.
 
 Formule de départ :
 
@@ -266,14 +266,14 @@ Acompte arrondi = 360 000 Ar
 
 ## B8 — Intégration et validation de la partie B
 
-- [ ] Vérifier les calculs de remise.
-- [ ] Vérifier les clients inconnus.
-- [ ] Vérifier les clients fidèles.
-- [ ] Vérifier les séjours en haute saison.
-- [ ] Vérifier la taxe sur les séjours de plus de 7 nuits.
-- [ ] Vérifier les acomptes lorsque l'arrivée est dans moins de 7 jours.
-- [ ] Faire relire le code par A.
-- [ ] Faire un commit : `Ajout des remises, taxes et acomptes`.
+- [x] Vérifier les calculs de remise.
+- [x] Vérifier les clients inconnus.
+- [x] Vérifier les clients fidèles.
+- [x] Vérifier les séjours en haute saison.
+- [x] Vérifier la taxe sur les séjours de plus de 7 nuits.
+- [x] Vérifier les acomptes lorsque l'arrivée est dans moins de 7 jours.
+- [x] Faire relire le code par A.
+- [x] Faire un commit : `Ajout des remises, taxes et acomptes`.
 
 ---
 
