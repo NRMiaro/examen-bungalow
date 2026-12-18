@@ -1,10 +1,12 @@
 <?php
-declare(strict_types=1);
 
+declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Service\DisponibiliteService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -50,7 +52,34 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
+Flight::route('POST /devis', function () {
+    $data = demande();
+
+    $arrivee = Dates::lire($data['arrivee']);
+    $depart = Dates::lire($data['depart']);
+
+    if ($arrivee === null || $depart === null) {
+        // Dates invalides
+        return;
+    }
+
+    $nombreConflits = DisponibiliteService::reservationsChevaucheesPourDelai(
+        $data['id_bungalow'],
+        $arrivee->format('Y-m-d'),
+        $depart->format('Y-m-d')
+    );
+    if ($nombreConflits !== 0){
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Le bungalow est indisponible pour la duree demandee'
+            ]
+        ]);
+    }
+});
+Flight::route('POST /reserver', fn() => page());
+Flight::route('POST /annuler/@id', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus

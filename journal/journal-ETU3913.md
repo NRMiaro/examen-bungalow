@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 18/12 13h41 | 1 | Message d'erreur si les dates choisient chevauchent d'autres reservations deja confirmees  | 7234885 | oui | |
+| 2 | 18/12 13h04 | 1 | Creation de la requete d'obtention du nombre de reservations chevauchees | 1da81c1 | | ne pas oublier $date->format('Y-m-d') |
 | 3 | | | | | | |
 
 ## Relectures croisées
