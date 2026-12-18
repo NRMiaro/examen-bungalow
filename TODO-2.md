@@ -142,11 +142,11 @@ Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et d
 
 ## A6 — Intégration et validation de la partie A
 
-- [ ] Faire relire les méthodes par B.
-- [ ] Vérifier les dates qui traversent un changement d'année.
-- [ ] Vérifier les prix de nuitée fournis dans le sujet.
-- [ ] Fournir à B le résultat détaillé du calcul.
-- [ ] Faire un commit : `Calcul des tarifs saisonniers et du week-end`.
+- [x] Faire relire les méthodes par B.
+- [x] Vérifier les dates qui traversent un changement d'année.
+- [x] Vérifier les prix de nuitée fournis dans le sujet.
+- [x] Fournir à B le résultat détaillé du calcul.
+- [x] Faire un commit : `Calcul des tarifs saisonniers et du week-end`.
 
 ---
 
