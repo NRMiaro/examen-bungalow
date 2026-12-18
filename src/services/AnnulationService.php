@@ -63,4 +63,44 @@ class AnnulationService
 
         return 100;
     }
+
+    public static function calculerMontants(
+    int $montantNet,
+    int $montantVerse,
+    int $pourcentage
+): array {
+
+    if ($montantNet < 0 || $montantVerse < 0) {
+        throw new \InvalidArgumentException(
+            "Les montants ne peuvent pas être négatifs."
+        );
+    }
+
+    if ($pourcentage < 0 || $pourcentage > 100) {
+        throw new \InvalidArgumentException(
+            "Le pourcentage doit être compris entre 0 et 100."
+        );
+    }
+
+    $penalite = intdiv(
+        ($montantNet * $pourcentage) + 50,
+        100
+    );
+
+    $remboursement = max(
+        0,
+        $montantVerse - $penalite
+    );
+
+    $resteDu = max(
+        0,
+        $penalite - $montantVerse
+    );
+
+    return [
+        'penalite' => $penalite,
+        'remboursement' => $remboursement,
+        'reste_du' => $resteDu
+    ];
+}
 }
