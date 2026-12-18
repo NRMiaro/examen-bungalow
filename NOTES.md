@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** HERINANDRIANINA Izaia et NY RADO Andry Miaro
+**Groupe / classe :** B / P18
 
 ## Répartition du travail
 
