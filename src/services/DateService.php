@@ -8,8 +8,16 @@
        $date_arriver = Dates::lire($arriver);
        $date_depart = Dates::lire($depart);
        $date_du_jour = Dates::lire($dateJour);
+               if (
+            $date_arriver === null ||
+            $date_depart === null ||
+            $date_du_jour === null
+        ) {
+            echo "Une ou plusieurs dates sont invalides.";
+            return false;
+        }
        if ($date_arriver < $date_du_jour) {
-            echo 'La date d arriver doit etre ajourd hui ou dans le futur';
+            echo 'La date d arriver doit etre today ou dans le futur';
             return false;
        }
        if ($date_depart <= $date_arriver) {

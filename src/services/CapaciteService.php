@@ -1,5 +1,5 @@
 <?php
- namespace Bungalows\Services;
+ namespace Bungalows\services;
 
  use Bungalows\Base;
  use PDO;
@@ -11,9 +11,9 @@
         $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
         $stmt->execute(['id'=> $id_bungalow]);
 
-        $capacite = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $capacite = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($nombre_personne > $capacite) {
+        if ($nombre_personne > $capacite['capacite']) {
             echo 'Le nombre de personne depasse la capacite du bungalow';
             return false;
         }
