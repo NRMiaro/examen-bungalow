@@ -18,5 +18,14 @@
        }
        return true;
     }
+    public static function checkSejour(string $arriver,string $depart,int $adulte):bool{
+        $nombre_sejour = (int) Dates::ecartJours($depart,$arriver);
+
+        if ($nombre_sejour >= 30 && $adulte == 0) {
+            echo 'Un sejour plus de 30 jours necessite au moins un adulte';
+            return false;
+        }
+        return true;
+    }
  }
 ?>
