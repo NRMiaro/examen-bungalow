@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Services\DateService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -54,9 +55,7 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function(){
     $donnees = demande();
-    if ($donnees['arrivee'] <= ) {
-        # code...
-    }
+    DateService::checkDate($donnees['arrivee'],$donnees['jour'],$donnees['depart']);
     page();
 });
 

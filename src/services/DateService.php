@@ -4,7 +4,7 @@
  use Bungalows\Dates;
 
  class DateService{
-    public function checkDate(string $arriver, string $dateJour, string $depart):bool{
+    public static function checkDate(string $arriver, string $dateJour, string $depart):bool{
        $date_arriver = Dates::lire($arriver);
        $date_depart = Dates::lire($depart);
        $date_du_jour = Dates::lire($dateJour);
