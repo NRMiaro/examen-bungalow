@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bungalows\Services;
+namespace Bungalows\services;
 
 class SaisonService
 {
