@@ -10,7 +10,7 @@ class ReservationModel
         private PDO $db
     ) {}
 
-    public function compterChevauchements(
+    public function (
         
     ){
 
