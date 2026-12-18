@@ -29,8 +29,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. Il faut que les deux conditions soient vraies :
+    La réservation existante commence avant le départ demandé.
+    La réservation existante se termine après l'arrivée demandée.
+2. Parce que le jour du départ n'est pas une nuit réservée. Le client part le jour donne, donc il est libre ce jour.
 
 ## Bogue le plus instructif
 
