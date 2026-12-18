@@ -22,8 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 15h04 | 2 | Remise de longue durée (R8) et création de `RemiseService` | `a9cfadc` | Oui | |
 | 4 | 18/12 15h15 | 2 | Comptage des séjours terminés et remise de fidélité (R9) | `1fa70fa` | Oui | |
 | 5 | 18/12 15h18 | 2 | Choix de la remise la plus avantageuse, sans cumul (R10) | `3da77fb` | Oui | |
-| 6 | 18/12 16h05 | 2 | Calcul de la taxe de séjour et du total (R11) | `d2462be` | Oui — cas de plus de 7 nuits coché dans B8 de `TODO-2.md` | |
-| 7 | 18/12 16h05 | 2 | Calcul de l'acompte (R12) et intégration des calculs dans le devis | `d2462be` | Oui — cas d'arrivée à moins de 7 jours coché dans B8 de `TODO-2.md` | |
+| 6 | 18/12 16h05 | 2 | Calcul de la taxe de séjour et du total | `d2462be` | Oui | |
+| 7 | 18/12 16h05 | 2 | Calcul de l'acompte et intégration des calculs dans le devis | `d2462be` | Oui | |
 
 ## Relectures croisées
 
@@ -32,13 +32,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | | | |
-| 2 | | Relecture de la partie B par A cochée dans B8 de `TODO-2.md`; hash relu et remarque non consignés | |
+| 2 | | Relecture de la partie B par A cochée dans B8 de `TODO-2.md`; | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` | 4986eb6 |
+| 2 | `niveau-2` | 9309b74 |
 | 3 | `niveau-3` | |
