@@ -38,6 +38,7 @@ function demande(): array
         'email' => trim((string) $d->email),
         'arrivee' => (string) $d->arrivee,
         'depart' => (string) $d->depart,
+        'jour' => (string) $d->jour,
         'adultes' => (int) $d->adultes,
         'enfants' => (int) $d->enfants,
     ];
@@ -51,6 +52,13 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', function(){
+    $donnees = demande();
+    if ($donnees['arrivee'] <= ) {
+        # code...
+    }
+    page();
+});
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
