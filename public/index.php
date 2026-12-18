@@ -1,12 +1,10 @@
 <?php
 
 declare(strict_types=1);
-
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\Controllers\DevisController;
 use Bungalows\Dates;
 use Bungalows\Service\DisponibiliteService;
 
@@ -56,24 +54,29 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', function () {
-
     $data = demande();
+
     $arrivee = Dates::lire($data['arrivee']);
     $depart = Dates::lire($data['depart']);
 
     if ($arrivee === null || $depart === null) {
-        // Gérer les dates invalides
+        // Dates invalides
         return;
     }
-    $reservationsChevauchees = DisponibiliteService::reservationsChevaucheesPourDelai(
-        $data['id_bungalow'],
-        $arrivee,
-        $depart
-    );
-    echo "<pre>";
-    print_r($reservationsChevauchees);
-    echo "</pre>";
 
+    $nombreConflits = DisponibiliteService::reservationsChevaucheesPourDelai(
+        $data['id_bungalow'],
+        $arrivee->format('Y-m-d'),
+        $depart->format('Y-m-d')
+    );
+    if ($nombreConflits !== 0){
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Le bungalow est indisponible pour la duree demandee'
+            ]
+        ]);
+    }
 });
 Flight::route('POST /reserver', fn() => page());
 Flight::route('POST /annuler/@id', fn() => page());
