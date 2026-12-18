@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Bungalows\services;
+namespace Bungalows\Services;
 
 use Bungalows\Dates;
 
 class TarifService
 {
+    /**
+     * Calculer le prix d'une seule nuit.
+     */
     public static function calculerPrixNuit(
         int $prixBase,
         string $date
@@ -19,14 +22,21 @@ class TarifService
             );
         }
 
+        // Récupérer les coefficients
         $coefSaison = SaisonService::coefficientSaison($date);
+
         $coefWeekend = WeekendService::coefficientWeekend($date);
 
+        // Calculer le prix
         $numerateur = $prixBase * $coefSaison * $coefWeekend;
 
+        // Arrondir au plus proche ariary
         return intdiv($numerateur + 5000, 10000);
     }
 
+    /**
+     * Calculer le tarif de toutes les nuits d'un séjour.
+     */
     public static function calculerSejour(
         string $arrivee,
         string $depart,
@@ -39,6 +49,7 @@ class TarifService
             );
         }
 
+        // Vérifier les dates
         $dateArrivee = Dates::lire($arrivee);
         $dateDepart = Dates::lire($depart);
 
@@ -52,6 +63,7 @@ class TarifService
             );
         }
 
+        // Récupérer toutes les nuits du séjour
         $listeNuits = Dates::nuits($arrivee, $depart);
 
         $detail = [];
@@ -60,12 +72,15 @@ class TarifService
 
         foreach ($listeNuits as $date) {
 
+            // Récupérer les coefficients
             $coefSaison = SaisonService::coefficientSaison($date);
 
             $coefWeekend = WeekendService::coefficientWeekend($date);
 
+            // Calculer le prix de la nuit
             $prix = self::calculerPrixNuit($prixBase, $date);
 
+            // Ajouter les informations de la nuit
             $detail[] = [
                 'date' => $date,
                 'prix' => $prix,
@@ -73,18 +88,31 @@ class TarifService
                 'coefficient_weekend' => $coefWeekend
             ];
 
+            // Ajouter au sous-total
             $sousTotal += $prix;
 
+            // Vérifier la haute saison
             if ($coefSaison === 150) {
                 $hauteSaison = true;
             }
         }
 
+        // Déterminer la durée minimale du séjour
+        $minimumNuits = SejourService::minimumNuits(
+            $arrivee,
+            $depart
+        );
+
+        // Vérifier si le séjour respecte le minimum
+        $reservable = count($listeNuits) >= $minimumNuits;
+
         return [
             'nuits' => count($listeNuits),
             'detail' => $detail,
             'sous_total' => $sousTotal,
-            'haute_saison' => $hauteSaison
+            'haute_saison' => $hauteSaison,
+            'minimum_nuits' => $minimumNuits,
+            'reservable' => $reservable
         ];
     }
 }
