@@ -1,8 +1,8 @@
     # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** NY RADO Andry Miaro
+**Numéro étudiant :** ETU003913
+**Binôme avec :** HERINANDRIANINA Izaia (ETU004044)
 
 ## Mode d'emploi
 
@@ -17,10 +17,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 13h41 | 1 | Message d'erreur si les dates choisient chevauchent d'autres reservations deja confirmees  | 7234885 | oui | |
-| 2 | 18/12 13h04 | 1 | Creation de la requete d'obtention du nombre de reservations chevauchees | 1da81c1 | | ne pas oublier $date->format('Y-m-d') |
-| 3 | | | | | | |
+| 1 | 18/12 13h08 | 1 | Création de la requête SQL pour compter les réservations chevauchantes | `1da81c1` | | Formater les dates avec `$date->format('Y-m-d')` |
+| 2 | 18/12 13h41 | 1 | Message d'erreur si les dates choisies chevauchent des réservations confirmées | `7234885` | Oui | |
+| 3 | 18/12 15h04 | 2 | Remise de longue durée (R8) et création de `RemiseService` | `a9cfadc` | Oui | |
+| 4 | 18/12 15h15 | 2 | Comptage des séjours terminés et remise de fidélité (R9) | `1fa70fa` | Oui | |
+| 5 | 18/12 15h18 | 2 | Choix de la remise la plus avantageuse, sans cumul (R10) | `3da77fb` | Oui | |
+| 6 | 18/12 16h05 | 2 | Calcul de la taxe de séjour et du total (R11) | `d2462be` | Oui — cas de plus de 7 nuits coché dans B8 de `TODO-2.md` | |
+| 7 | 18/12 16h05 | 2 | Calcul de l'acompte (R12) et intégration des calculs dans le devis | `d2462be` | Oui — cas d'arrivée à moins de 7 jours coché dans B8 de `TODO-2.md` | |
 
 ## Relectures croisées
 
@@ -29,7 +32,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | | | |
-| 2 | | | |
+| 2 | | Relecture de la partie B par A cochée dans B8 de `TODO-2.md`; hash relu et remarque non consignés | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
