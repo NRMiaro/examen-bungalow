@@ -2,29 +2,29 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-use Bungalows\services\TarifService;
+use Bungalows\services\SejourService;
 
-$resultat = TarifService::calculerSejour(
-    '2027-02-04',
-    '2027-02-07',
-    180000
-);
+$tests = [
+    ['2027-12-24', '2027-12-27'],
+    ['2027-07-14', '2027-07-16'],
+    ['2027-12-20', '2027-12-23'],
+];
 
-echo "Nombre de nuits : " . $resultat['nuits'] . "\n";
+foreach ($tests as [$arrivee, $depart]) {
 
-echo "Détail des nuits :\n";
+    $resultat = SejourService::verifierMinimum(
+        $arrivee,
+        $depart
+    );
 
-foreach ($resultat['detail'] as $nuit) {
+    echo "Séjour : $arrivee → $depart\n";
+    echo "Nuits : " . $resultat['nombre_nuits'] . "\n";
+    echo "Minimum : " . $resultat['minimum_nuits'] . "\n";
+    echo "Valide : " . ($resultat['valide'] ? 'Oui' : 'Non') . "\n";
 
-    echo $nuit['date'] . " : "
-        . $nuit['prix'] . " Ar"
-        . " | Saison : " . $nuit['coefficient_saison']
-        . " | Week-end : " . $nuit['coefficient_weekend']
-        . "\n";
+    if ($resultat['erreur'] !== null) {
+        echo $resultat['erreur'] . "\n";
+    }
+
+    echo "----------------------\n";
 }
-
-echo "Sous-total : " . $resultat['sous_total'] . " Ar\n";
-
-echo "Haute saison : "
-    . ($resultat['haute_saison'] ? 'Oui' : 'Non')
-    . "\n";

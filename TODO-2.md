@@ -61,26 +61,26 @@ Attention aux changements d'année :
 
 ## A2 — Déterminer la majoration du week-end (R6)
 
-- [ ] Créer une méthode qui reçoit une date.
-- [ ] Déterminer si elle correspond à un vendredi ou un samedi.
-- [ ] Retourner le coefficient 120 pour ces deux jours.
-- [ ] Retourner 100 pour les autres jours.
+- [x] Créer une méthode qui reçoit une date.
+- [x] Déterminer si elle correspond à un vendredi ou un samedi.
+- [x] Retourner le coefficient 120 pour ces deux jours.
+- [x] Retourner 100 pour les autres jours.
 
 **Tests à réaliser :**
 
-- [ ] Jeudi : coefficient 100.
-- [ ] Vendredi : coefficient 120.
-- [ ] Samedi : coefficient 120.
-- [ ] Dimanche : coefficient 100.
+- [x] Jeudi : coefficient 100.
+- [x] Vendredi : coefficient 120.
+- [x] Samedi : coefficient 120.
+- [x] Dimanche : coefficient 100.
 
 ## A3 — Calculer le prix d'une nuit (R6)
 
-- [ ] Récupérer le prix de base du bungalow.
-- [ ] Récupérer le coefficient de saison.
-- [ ] Récupérer le coefficient du week-end.
-- [ ] Calculer le prix de la nuit.
-- [ ] Effectuer l'arrondi à l'ariary le plus proche, avec 0,5 vers le haut.
-- [ ] Ne pas utiliser de `float`.
+- [x] Récupérer le prix de base du bungalow.
+- [x] Récupérer le coefficient de saison.
+- [x] Récupérer le coefficient du week-end.
+- [x] Calculer le prix de la nuit.
+- [x] Effectuer l'arrondi à l'ariary le plus proche, avec 0,5 vers le haut.
+- [x] Ne pas utiliser de `float`.
 
 Formule :
 
@@ -98,12 +98,12 @@ prix = base × saison × week-end / 10 000
 
 ## A4 — Calculer le prix de toutes les nuits
 
-- [ ] Utiliser `Dates::nuits()` pour obtenir les nuits du séjour.
-- [ ] Parcourir les nuits.
-- [ ] Calculer le prix de chaque nuit avec A3.
-- [ ] Construire un détail nuit par nuit.
-- [ ] Additionner les prix pour obtenir le sous-total.
-- [ ] Déterminer si au moins une nuit est en haute saison.
+- [x] Utiliser `Dates::nuits()` pour obtenir les nuits du séjour.
+- [x] Parcourir les nuits.
+- [x] Calculer le prix de chaque nuit avec A3.
+- [x] Construire un détail nuit par nuit.
+- [x] Additionner les prix pour obtenir le sous-total.
+- [x] Déterminer si au moins une nuit est en haute saison.
 
 Exemple de structure de résultat à convenir avec B :
 
@@ -124,21 +124,21 @@ Cette structure est une proposition de contrat entre A et B.
 
 ## A5 — Déterminer le séjour minimal (R7)
 
-- [ ] Vérifier si au moins une nuit est comprise entre le 24 décembre et le 1er janvier inclus.
-- [ ] Si oui, imposer 5 nuits minimum.
-- [ ] Sinon, vérifier si au moins une nuit est en haute saison.
-- [ ] Si oui, imposer 3 nuits minimum.
-- [ ] Sinon, imposer 1 nuit minimum.
-- [ ] Comparer le nombre réel de nuits au minimum exigé.
-- [ ] Retourner un refus compréhensible si le séjour est trop court.
+- [x] Vérifier si au moins une nuit est comprise entre le 24 décembre et le 1er janvier inclus.
+- [x] Si oui, imposer 5 nuits minimum.
+- [x] Sinon, vérifier si au moins une nuit est en haute saison.
+- [x] Si oui, imposer 3 nuits minimum.
+- [x] Sinon, imposer 1 nuit minimum.
+- [x] Comparer le nombre réel de nuits au minimum exigé.
+- [x] Retourner un refus compréhensible si le séjour est trop court.
 
 Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et de départ.
 
 **Tests à réaliser :**
 
-- [ ] 24 → 27 décembre : refus, 3 nuits au lieu de 5.
-- [ ] 14 → 16 juillet : refus, 2 nuits au lieu de 3.
-- [ ] 20 → 23 décembre : accepté, 3 nuits et aucune nuit entre le 24 décembre et le 1er janvier.
+- [x] 24 → 27 décembre : refus, 3 nuits au lieu de 5.
+- [x] 14 → 16 juillet : refus, 2 nuits au lieu de 3.
+- [x] 20 → 23 décembre : accepté, 3 nuits et aucune nuit entre le 24 décembre et le 1er janvier.
 
 ## A6 — Intégration et validation de la partie A
 
