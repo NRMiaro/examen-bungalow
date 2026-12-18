@@ -154,8 +154,8 @@ Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et d
 
 ## B1 — Remise de longue durée (R8)
 
-- [ ] Récupérer le nombre de nuits.
-- [ ] Déterminer le pourcentage de remise.
+- [x] Récupérer le nombre de nuits.
+- [x] Déterminer le pourcentage de remise.
 
 | Nombre de nuits | Remise |
 |---|---:|
@@ -163,8 +163,8 @@ Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et d
 | De 7 à 13 | 10 % |
 | 14 ou plus | 15 % |
 
-- [ ] Calculer la remise en ariary.
-- [ ] Appliquer l'arrondi à l'ariary le plus proche.
+- [x] Calculer la remise en ariary.
+- [x] Appliquer l'arrondi à l'ariary le plus proche.
 
 Formule :
 
@@ -174,14 +174,14 @@ remise = sous_total × pourcentage / 100
 
 ## B2 — Compter les séjours terminés d'un client (R9)
 
-- [ ] Créer une méthode qui reçoit le courriel et la date du jour.
-- [ ] Rechercher les réservations du client dans SQLite.
-- [ ] Ignorer les espaces autour du courriel.
-- [ ] Ignorer les différences de majuscules et minuscules.
-- [ ] Compter uniquement les réservations `CONFIRMEE`.
-- [ ] Compter uniquement celles dont le départ est inférieur ou égal à la date du jour.
-- [ ] Ne pas compter les séjours futurs.
-- [ ] Ne pas compter les séjours annulés.
+- [x] Créer une méthode qui reçoit le courriel et la date du jour.
+- [x] Rechercher les réservations du client dans SQLite.
+- [x] Ignorer les espaces autour du courriel.
+- [x] Ignorer les différences de majuscules et minuscules.
+- [x] Compter uniquement les réservations `CONFIRMEE`.
+- [x] Compter uniquement celles dont le départ est inférieur ou égal à la date du jour.
+- [x] Ne pas compter les séjours futurs.
+- [x] Ne pas compter les séjours annulés.
 
 Le nombre obtenu détermine la remise :
 
@@ -193,9 +193,9 @@ Le nombre obtenu détermine la remise :
 
 ## B3 — Déterminer si la fidélité est applicable (R9)
 
-- [ ] Récupérer l'indication de haute saison fournie par A.
-- [ ] Si au moins une nuit est en haute saison, désactiver la remise de fidélité.
-- [ ] Sinon, appliquer le pourcentage correspondant au nombre de séjours terminés.
+- [x] Récupérer l'indication de haute saison fournie par A.
+- [x] Si au moins une nuit est en haute saison, désactiver la remise de fidélité.
+- [x] Sinon, appliquer le pourcentage correspondant au nombre de séjours terminés.
 
 Attention : une remise peut être connue, mais ne pas être applicable au séjour demandé.
 
