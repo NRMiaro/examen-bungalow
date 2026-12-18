@@ -2,11 +2,11 @@
 
 ## Phase 0 — Préparation commune
 
-- [ ] Relire les exigences R5 à R12.
-- [ ] Se mettre d'accord sur les noms des méthodes.
-- [ ] Se mettre d'accord sur le format des données échangées entre A et B.
-- [ ] Décider où seront placées les classes métier dans `src/`.
-- [ ] Vérifier que les deux personnes comprennent l'ordre des calculs.
+- [x] Relire les exigences R5 à R12.
+- [x] Se mettre d'accord sur les noms des méthodes.
+- [x] Se mettre d'accord sur le format des données échangées entre A et B.
+- [x] Décider où seront placées les classes métier dans `src/`.
+- [x] Vérifier que les deux personnes comprennent l'ordre des calculs.
 
 ### Contrat entre A et B
 
@@ -27,9 +27,9 @@ La personne B doit pouvoir utiliser ces informations sans refaire les calculs de
 
 ## A1 — Déterminer la saison d'une nuit (R5)
 
-- [ ] Créer une méthode qui reçoit une date au format `AAAA-MM-JJ`.
-- [ ] Déterminer si cette date appartient à la basse, moyenne ou haute saison.
-- [ ] Retourner le coefficient correspondant.
+- [x] Créer une méthode qui reçoit une date au format `AAAA-MM-JJ`.
+- [x] Déterminer si cette date appartient à la basse, moyenne ou haute saison.
+- [x] Retourner le coefficient correspondant.
 
 Coefficients :
 
@@ -49,38 +49,38 @@ Attention aux changements d'année :
 
 **Tests à réaliser :**
 
-- [ ] 2027-01-05 : haute saison.
-- [ ] 2027-01-06 : basse saison.
-- [ ] 2027-05-01 : moyenne saison.
-- [ ] 2027-07-14 : moyenne saison.
-- [ ] 2027-07-15 : haute saison.
-- [ ] 2027-09-15 : haute saison.
-- [ ] 2027-09-16 : moyenne saison.
-- [ ] 2027-12-15 : haute saison.
-- [ ] 2027-12-24 : haute saison.
+- [x] 2027-01-05 : haute saison.
+- [x] 2027-01-06 : basse saison.
+- [x] 2027-05-01 : moyenne saison.
+- [x] 2027-07-14 : moyenne saison.
+- [x] 2027-07-15 : haute saison.
+- [x] 2027-09-15 : haute saison.
+- [x] 2027-09-16 : moyenne saison.
+- [x] 2027-12-15 : haute saison.
+- [x] 2027-12-24 : haute saison.
 
 ## A2 — Déterminer la majoration du week-end (R6)
 
-- [ ] Créer une méthode qui reçoit une date.
-- [ ] Déterminer si elle correspond à un vendredi ou un samedi.
-- [ ] Retourner le coefficient 120 pour ces deux jours.
-- [ ] Retourner 100 pour les autres jours.
+- [x] Créer une méthode qui reçoit une date.
+- [x] Déterminer si elle correspond à un vendredi ou un samedi.
+- [x] Retourner le coefficient 120 pour ces deux jours.
+- [x] Retourner 100 pour les autres jours.
 
 **Tests à réaliser :**
 
-- [ ] Jeudi : coefficient 100.
-- [ ] Vendredi : coefficient 120.
-- [ ] Samedi : coefficient 120.
-- [ ] Dimanche : coefficient 100.
+- [x] Jeudi : coefficient 100.
+- [x] Vendredi : coefficient 120.
+- [x] Samedi : coefficient 120.
+- [x] Dimanche : coefficient 100.
 
 ## A3 — Calculer le prix d'une nuit (R6)
 
-- [ ] Récupérer le prix de base du bungalow.
-- [ ] Récupérer le coefficient de saison.
-- [ ] Récupérer le coefficient du week-end.
-- [ ] Calculer le prix de la nuit.
-- [ ] Effectuer l'arrondi à l'ariary le plus proche, avec 0,5 vers le haut.
-- [ ] Ne pas utiliser de `float`.
+- [x] Récupérer le prix de base du bungalow.
+- [x] Récupérer le coefficient de saison.
+- [x] Récupérer le coefficient du week-end.
+- [x] Calculer le prix de la nuit.
+- [x] Effectuer l'arrondi à l'ariary le plus proche, avec 0,5 vers le haut.
+- [x] Ne pas utiliser de `float`.
 
 Formule :
 
@@ -98,12 +98,12 @@ prix = base × saison × week-end / 10 000
 
 ## A4 — Calculer le prix de toutes les nuits
 
-- [ ] Utiliser `Dates::nuits()` pour obtenir les nuits du séjour.
-- [ ] Parcourir les nuits.
-- [ ] Calculer le prix de chaque nuit avec A3.
-- [ ] Construire un détail nuit par nuit.
-- [ ] Additionner les prix pour obtenir le sous-total.
-- [ ] Déterminer si au moins une nuit est en haute saison.
+- [x] Utiliser `Dates::nuits()` pour obtenir les nuits du séjour.
+- [x] Parcourir les nuits.
+- [x] Calculer le prix de chaque nuit avec A3.
+- [x] Construire un détail nuit par nuit.
+- [x] Additionner les prix pour obtenir le sous-total.
+- [x] Déterminer si au moins une nuit est en haute saison.
 
 Exemple de structure de résultat à convenir avec B :
 
@@ -124,29 +124,29 @@ Cette structure est une proposition de contrat entre A et B.
 
 ## A5 — Déterminer le séjour minimal (R7)
 
-- [ ] Vérifier si au moins une nuit est comprise entre le 24 décembre et le 1er janvier inclus.
-- [ ] Si oui, imposer 5 nuits minimum.
-- [ ] Sinon, vérifier si au moins une nuit est en haute saison.
-- [ ] Si oui, imposer 3 nuits minimum.
-- [ ] Sinon, imposer 1 nuit minimum.
-- [ ] Comparer le nombre réel de nuits au minimum exigé.
-- [ ] Retourner un refus compréhensible si le séjour est trop court.
+- [x] Vérifier si au moins une nuit est comprise entre le 24 décembre et le 1er janvier inclus.
+- [x] Si oui, imposer 5 nuits minimum.
+- [x] Sinon, vérifier si au moins une nuit est en haute saison.
+- [x] Si oui, imposer 3 nuits minimum.
+- [x] Sinon, imposer 1 nuit minimum.
+- [x] Comparer le nombre réel de nuits au minimum exigé.
+- [x] Retourner un refus compréhensible si le séjour est trop court.
 
 Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et de départ.
 
 **Tests à réaliser :**
 
-- [ ] 24 → 27 décembre : refus, 3 nuits au lieu de 5.
-- [ ] 14 → 16 juillet : refus, 2 nuits au lieu de 3.
-- [ ] 20 → 23 décembre : accepté, 3 nuits et aucune nuit entre le 24 décembre et le 1er janvier.
+- [x] 24 → 27 décembre : refus, 3 nuits au lieu de 5.
+- [x] 14 → 16 juillet : refus, 2 nuits au lieu de 3.
+- [x] 20 → 23 décembre : accepté, 3 nuits et aucune nuit entre le 24 décembre et le 1er janvier.
 
 ## A6 — Intégration et validation de la partie A
 
-- [ ] Faire relire les méthodes par B.
-- [ ] Vérifier les dates qui traversent un changement d'année.
-- [ ] Vérifier les prix de nuitée fournis dans le sujet.
-- [ ] Fournir à B le résultat détaillé du calcul.
-- [ ] Faire un commit : `Calcul des tarifs saisonniers et du week-end`.
+- [x] Faire relire les méthodes par B.
+- [x] Vérifier les dates qui traversent un changement d'année.
+- [x] Vérifier les prix de nuitée fournis dans le sujet.
+- [x] Fournir à B le résultat détaillé du calcul.
+- [x] Faire un commit : `Calcul des tarifs saisonniers et du week-end`.
 
 ---
 

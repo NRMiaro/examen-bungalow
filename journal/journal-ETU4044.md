@@ -22,6 +22,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 |18/12 12h30 | 1|  fonction R2 | 3318b93 | adulte : 200 | |
 | 3 | 18/12 13h30| 1 | fonction R3 | 77128a6| sejour + 30  | |
 | 4 | 18/12 13h45 | 1 | test de R1 ,R2 ,R3 | 77128a6 | donnees reel| |
+| 5 | 18/12 14h16 | 2| creation de la fonction pour prendre les coeficient de la saison | b7d3329 | | |
+| 6 | 18/12 14h30 | 2| creation de la fonction pour prendre les coeficient du week end | 584b755 | | |
+| 7 | 18/12 14h 45 | 2| creation de la fonction pour calculer les prix par nuit | 0d1f07d | | |
+| 8 | 18/12 15h00 | 2| creation de la fonction pour calculer les prix par sejour| f41824f | | |
+| 9| 18/12 15h00 | 2| creation de la fonction pour calculer le sejour minimal| e207d19 | | |
+| 9| 18/12 15h00 | 2| integration et validation| 1bc46e2 | | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
