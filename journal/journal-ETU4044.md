@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** HERINANDRIANINA Izaia
+**Numéro étudiant :** ETU004044
+**Binôme avec :** NY RADO Andry Miaro(ETU003913)
 
 ## Mode d'emploi
 
@@ -18,10 +18,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-
+| 1 | 18/12 12h15|1 | fonction R1 |1a1ff8d |11/12/2026 |  |
+| 2 |18/12 12h30 | 1|  fonction R2 | 3318b93 | adulte : 200 | |
+| 3 | 18/12 13h30| 1 | fonction R3 | 77128a6| sejour + 30  | |
+| 4 | 18/12 13h45 | 1 | test de R1 ,R2 ,R3 | 77128a6 | donnees reel| |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

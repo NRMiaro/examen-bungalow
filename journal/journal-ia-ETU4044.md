@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** HERINANDRIANINA Izaia
+**Numéro étudiant :** ETU004044
+**Binôme avec :** NY RADO Andry Miaro(ETU003913)
 
 ## Règle
 

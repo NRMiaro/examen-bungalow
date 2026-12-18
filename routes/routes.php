@@ -1,7 +1,5 @@
 <?php 
+    use Flight;
 
-use Flight;
-
-Flight::group('/', function(){
-    Flight::route('POST /devis')
-});
+   
+?>
