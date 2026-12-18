@@ -9,10 +9,4 @@ class ReservationModel
     public function __construct(
         private PDO $db
     ) {}
-
-    public function (
-        
-    ){
-
-    }
 }

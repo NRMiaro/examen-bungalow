@@ -154,8 +154,8 @@ Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et d
 
 ## B1 — Remise de longue durée (R8)
 
-- [ ] Récupérer le nombre de nuits.
-- [ ] Déterminer le pourcentage de remise.
+- [x] Récupérer le nombre de nuits.
+- [x] Déterminer le pourcentage de remise.
 
 | Nombre de nuits | Remise |
 |---|---:|
@@ -163,8 +163,8 @@ Attention : il faut examiner les nuits, pas simplement les dates d'arrivée et d
 | De 7 à 13 | 10 % |
 | 14 ou plus | 15 % |
 
-- [ ] Calculer la remise en ariary.
-- [ ] Appliquer l'arrondi à l'ariary le plus proche.
+- [x] Calculer la remise en ariary.
+- [x] Appliquer l'arrondi à l'ariary le plus proche.
 
 Formule :
 
@@ -174,14 +174,14 @@ remise = sous_total × pourcentage / 100
 
 ## B2 — Compter les séjours terminés d'un client (R9)
 
-- [ ] Créer une méthode qui reçoit le courriel et la date du jour.
-- [ ] Rechercher les réservations du client dans SQLite.
-- [ ] Ignorer les espaces autour du courriel.
-- [ ] Ignorer les différences de majuscules et minuscules.
-- [ ] Compter uniquement les réservations `CONFIRMEE`.
-- [ ] Compter uniquement celles dont le départ est inférieur ou égal à la date du jour.
-- [ ] Ne pas compter les séjours futurs.
-- [ ] Ne pas compter les séjours annulés.
+- [x] Créer une méthode qui reçoit le courriel et la date du jour.
+- [x] Rechercher les réservations du client dans SQLite.
+- [x] Ignorer les espaces autour du courriel.
+- [x] Ignorer les différences de majuscules et minuscules.
+- [x] Compter uniquement les réservations `CONFIRMEE`.
+- [x] Compter uniquement celles dont le départ est inférieur ou égal à la date du jour.
+- [x] Ne pas compter les séjours futurs.
+- [x] Ne pas compter les séjours annulés.
 
 Le nombre obtenu détermine la remise :
 
@@ -193,20 +193,20 @@ Le nombre obtenu détermine la remise :
 
 ## B3 — Déterminer si la fidélité est applicable (R9)
 
-- [ ] Récupérer l'indication de haute saison fournie par A.
-- [ ] Si au moins une nuit est en haute saison, désactiver la remise de fidélité.
-- [ ] Sinon, appliquer le pourcentage correspondant au nombre de séjours terminés.
+- [x] Récupérer l'indication de haute saison fournie par A.
+- [x] Si au moins une nuit est en haute saison, désactiver la remise de fidélité.
+- [x] Sinon, appliquer le pourcentage correspondant au nombre de séjours terminés.
 
 Attention : une remise peut être connue, mais ne pas être applicable au séjour demandé.
 
 ## B4 — Choisir la remise finale (R10)
 
-- [ ] Comparer la remise de longue durée et la remise de fidélité.
-- [ ] Ne jamais additionner les deux pourcentages.
-- [ ] Retenir le pourcentage le plus élevé.
-- [ ] En cas d'égalité, choisir la remise de longue durée.
-- [ ] Calculer le montant de la remise.
-- [ ] Calculer le net.
+- [x] Comparer la remise de longue durée et la remise de fidélité.
+- [x] Ne jamais additionner les deux pourcentages.
+- [x] Retenir le pourcentage le plus élevé.
+- [x] En cas d'égalité, choisir la remise de longue durée.
+- [x] Calculer le montant de la remise.
+- [x] Calculer le net.
 
 Formule :
 
@@ -216,12 +216,12 @@ net = sous_total - remise
 
 ## B5 — Calculer la taxe de séjour (R11)
 
-- [ ] Récupérer le nombre d'adultes.
-- [ ] Déterminer le nombre de nuits taxables.
-- [ ] Limiter ce nombre à 7 nuits maximum.
-- [ ] Calculer 2 000 Ar par adulte et par nuit.
-- [ ] Ne pas compter les enfants.
-- [ ] Ne pas appliquer de remise sur la taxe.
+- [x] Récupérer le nombre d'adultes.
+- [x] Déterminer le nombre de nuits taxables.
+- [x] Limiter ce nombre à 7 nuits maximum.
+- [x] Calculer 2 000 Ar par adulte et par nuit.
+- [x] Ne pas compter les enfants.
+- [x] Ne pas appliquer de remise sur la taxe.
 
 Formule :
 
@@ -231,7 +231,7 @@ taxe = adultes × min(nombre_de_nuits, 7) × 2000
 
 ## B6 — Calculer le total (R11)
 
-- [ ] Additionner le net et la taxe.
+- [x] Additionner le net et la taxe.
 
 Formule :
 
@@ -243,11 +243,11 @@ Attention : la taxe est payée sur place. Elle ne doit pas être intégrée au c
 
 ## B7 — Calculer l'acompte (R12)
 
-- [ ] Calculer le nombre de jours entre la date du jour et l'arrivée.
-- [ ] Si l'arrivée est dans moins de 7 jours, exiger le net entier.
-- [ ] Sinon, calculer 30 % du net.
-- [ ] Arrondir au millier d'ariary supérieur.
-- [ ] Ne jamais dépasser le net.
+- [x] Calculer le nombre de jours entre la date du jour et l'arrivée.
+- [x] Si l'arrivée est dans moins de 7 jours, exiger le net entier.
+- [x] Sinon, calculer 30 % du net.
+- [x] Arrondir au millier d'ariary supérieur.
+- [x] Ne jamais dépasser le net.
 
 Formule de départ :
 
@@ -266,14 +266,14 @@ Acompte arrondi = 360 000 Ar
 
 ## B8 — Intégration et validation de la partie B
 
-- [ ] Vérifier les calculs de remise.
-- [ ] Vérifier les clients inconnus.
-- [ ] Vérifier les clients fidèles.
-- [ ] Vérifier les séjours en haute saison.
-- [ ] Vérifier la taxe sur les séjours de plus de 7 nuits.
-- [ ] Vérifier les acomptes lorsque l'arrivée est dans moins de 7 jours.
-- [ ] Faire relire le code par A.
-- [ ] Faire un commit : `Ajout des remises, taxes et acomptes`.
+- [x] Vérifier les calculs de remise.
+- [x] Vérifier les clients inconnus.
+- [x] Vérifier les clients fidèles.
+- [x] Vérifier les séjours en haute saison.
+- [x] Vérifier la taxe sur les séjours de plus de 7 nuits.
+- [x] Vérifier les acomptes lorsque l'arrivée est dans moins de 7 jours.
+- [x] Faire relire le code par A.
+- [x] Faire un commit : `Ajout des remises, taxes et acomptes`.
 
 ---
 
