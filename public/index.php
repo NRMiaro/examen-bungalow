@@ -4,12 +4,15 @@ ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
+declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\services\CapaciteService;
 use Bungalows\services\DateService;
+use Bungalows\Dates;
+use Bungalows\Service\DisponibiliteService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -59,11 +62,34 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function(){
 
-    $donnees = demande();
+    $data = demande();
 
-    DateService::checkDate($donnees['arrivee'],$donnees['jour'],$donnees['depart']);
-    CapaciteService::checkCapacite($donnees['enfants'],$donnees['adultes'],$donnees['id_bungalow']);
-    DateService::checkSejour($donnees['arrivee'],$donnees['depart'],$donnees['adultes']);
+    DateService::checkDate($data['arrivee'],$data['jour'],$data['depart']);
+    CapaciteService::checkCapacite($data['enfants'],$data['adultes'],$data['id_bungalow']);
+    DateService::checkSejour($data['arrivee'],$data['depart'],$data['adultes']);
+  
+    $arrivee = Dates::lire($data['arrivee']);
+    $depart = Dates::lire($data['depart']);
+
+    if ($arrivee === null || $depart === null) {
+        // Dates invalides
+        return;
+    }
+
+    $nombreConflits = DisponibiliteService::reservationsChevaucheesPourDelai(
+        $data['id_bungalow'],
+        $arrivee->format('Y-m-d'),
+        $depart->format('Y-m-d')
+    );
+    if ($nombreConflits !== 0){
+        page([
+            'message' => [
+                'type' => 'erreur',
+                'texte' => 'Le bungalow est indisponible pour la duree demandee'
+            ]
+        ]);
+    }
+  
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
