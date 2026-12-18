@@ -2,11 +2,11 @@
 
 ## Phase 0 — Préparation commune
 
-- [ ] Relire les exigences R5 à R12.
-- [ ] Se mettre d'accord sur les noms des méthodes.
-- [ ] Se mettre d'accord sur le format des données échangées entre A et B.
-- [ ] Décider où seront placées les classes métier dans `src/`.
-- [ ] Vérifier que les deux personnes comprennent l'ordre des calculs.
+- [x] Relire les exigences R5 à R12.
+- [x] Se mettre d'accord sur les noms des méthodes.
+- [x] Se mettre d'accord sur le format des données échangées entre A et B.
+- [x] Décider où seront placées les classes métier dans `src/`.
+- [x] Vérifier que les deux personnes comprennent l'ordre des calculs.
 
 ### Contrat entre A et B
 
@@ -27,9 +27,9 @@ La personne B doit pouvoir utiliser ces informations sans refaire les calculs de
 
 ## A1 — Déterminer la saison d'une nuit (R5)
 
-- [ ] Créer une méthode qui reçoit une date au format `AAAA-MM-JJ`.
-- [ ] Déterminer si cette date appartient à la basse, moyenne ou haute saison.
-- [ ] Retourner le coefficient correspondant.
+- [x] Créer une méthode qui reçoit une date au format `AAAA-MM-JJ`.
+- [x] Déterminer si cette date appartient à la basse, moyenne ou haute saison.
+- [x] Retourner le coefficient correspondant.
 
 Coefficients :
 
@@ -49,15 +49,15 @@ Attention aux changements d'année :
 
 **Tests à réaliser :**
 
-- [ ] 2027-01-05 : haute saison.
-- [ ] 2027-01-06 : basse saison.
-- [ ] 2027-05-01 : moyenne saison.
-- [ ] 2027-07-14 : moyenne saison.
-- [ ] 2027-07-15 : haute saison.
-- [ ] 2027-09-15 : haute saison.
-- [ ] 2027-09-16 : moyenne saison.
-- [ ] 2027-12-15 : haute saison.
-- [ ] 2027-12-24 : haute saison.
+- [x] 2027-01-05 : haute saison.
+- [x] 2027-01-06 : basse saison.
+- [x] 2027-05-01 : moyenne saison.
+- [x] 2027-07-14 : moyenne saison.
+- [x] 2027-07-15 : haute saison.
+- [x] 2027-09-15 : haute saison.
+- [x] 2027-09-16 : moyenne saison.
+- [x] 2027-12-15 : haute saison.
+- [x] 2027-12-24 : haute saison.
 
 ## A2 — Déterminer la majoration du week-end (R6)
 
