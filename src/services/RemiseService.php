@@ -124,4 +124,45 @@ class RemiseService
 
         return 0;
     }
+
+    public static function calculerRemiseChoisie(
+        int $sousTotal,
+        int $tauxLongSejour,
+        int $tauxFidelite
+    ): array {
+
+        if ($sousTotal < 0) {
+            throw new \InvalidArgumentException(
+                "Le sous-total ne peut pas être négatif."
+            );
+        }
+
+        if (
+            $tauxLongSejour < 0 || $tauxLongSejour > 100 ||
+            $tauxFidelite < 0 || $tauxFidelite > 100
+        ) {
+            throw new \InvalidArgumentException(
+                "Un taux de remise est invalide."
+            );
+        }
+
+        if ($tauxLongSejour >= $tauxFidelite) {
+            $type = 'LONG_SEJOUR';
+            $taux = $tauxLongSejour;
+        } else {
+            $type = 'FIDELITE';
+            $taux = $tauxFidelite;
+        }
+
+        $montantRemise = self::calculerRemise($sousTotal, $taux);
+        $net = $sousTotal - $montantRemise;
+
+        return [
+            'type_remise' => $type,
+            'taux' => $taux,
+            'montant_remise' => $montantRemise,
+            'sous_total' => $sousTotal,
+            'net' => $net
+        ];
+    }
 }

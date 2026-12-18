@@ -201,12 +201,12 @@ Attention : une remise peut être connue, mais ne pas être applicable au séjou
 
 ## B4 — Choisir la remise finale (R10)
 
-- [ ] Comparer la remise de longue durée et la remise de fidélité.
-- [ ] Ne jamais additionner les deux pourcentages.
-- [ ] Retenir le pourcentage le plus élevé.
-- [ ] En cas d'égalité, choisir la remise de longue durée.
-- [ ] Calculer le montant de la remise.
-- [ ] Calculer le net.
+- [x] Comparer la remise de longue durée et la remise de fidélité.
+- [x] Ne jamais additionner les deux pourcentages.
+- [x] Retenir le pourcentage le plus élevé.
+- [x] En cas d'égalité, choisir la remise de longue durée.
+- [x] Calculer le montant de la remise.
+- [x] Calculer le net.
 
 Formule :
 
